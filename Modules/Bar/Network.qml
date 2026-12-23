@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Effects
+import Quickshell
 import Quickshell.Networking
 import Quickshell.Widgets
 import Theme
 import Services
-import Modules.Menu
 import Modules.Common
 
 Item {
   id: root
+  required property var parentWindow; 
   implicitHeight: content.height
   implicitWidth: content.width
 
@@ -26,6 +27,7 @@ Item {
 
     IconImage {
       source : {
+        if (!root.connectedNetwork) return "image://icon/network-offline"
         if (root.deviceType === DeviceType.Wifi){
           if (root.connectedNetwork?.signalStrength == 0 ) return "image://icon/network-wireless-signal-none"
           if (root.connectedNetwork?.signalStrength <= 0.3 ) return "image://icon/network-wireless-signal-weak"
@@ -33,7 +35,7 @@ Item {
           if (root.connectedNetwork?.signalStrength <= 0.8 ) return "image://icon/network-wireless-signal-good"
           if (root.connectedNetwork?.signalStrength <= 1 ) return "image://icon/network-wireless-signal-excellent"
         }
-        else if(root.deviceType === DeviceType.Wired) {
+        if(root.deviceType === DeviceType.Wired) {
           return "image://icon/network-wired"
         }
       }
@@ -48,6 +50,7 @@ Item {
 
     StyledText{
       text: {
+        if (!root.connectedNetwork) return "No Route"
         if (root.deviceType === DeviceType.Wifi) return Math.round((root.connectedNetwork?.signalStrength??0) * 100) + "%"
         if (root.deviceType === DeviceType.Wired) return "ETH"
         return ""
@@ -57,13 +60,30 @@ Item {
   }
   WifiMenu{
     id: menu
-    posX: 0
-    posY: 5
+    anchor.window: root.parentWindow
+  }
+  Tooltip {
+    id: tooltip
+    visible: mouseArea.containsMouse
+    onVisibleChanged: {
+      if (visible) {
+        anchor.rect.x = root.mapToItem(null, 0, 0).x - tooltip.width/2 + root.width/2
+        anchor.rect.y = root.mapToItem(null, 0, 0).y + root.height
+      }    
+    }
+    tooltipText: {
+      if(root.deviceType === DeviceType.Wifi) return root.primaryDevice?.networks.values.find(n => n.connected)?.name ?? "Not Connected"
+      if (root.deviceType === DeviceType.Wired) return root.primaryDevice?.name ?? "NaN"    
+      return "NaN"
+    }
   }
   MouseArea {
+    id: mouseArea
     anchors.fill:parent
+    hoverEnabled: true
     onClicked: (mouse) => {
-      menu.posX = mapToItem(null, 0, 0).x - menu.width/2 + root.width/2
+      menu.anchor.rect.x = mapToItem(null, 0, 0).x - menu.width/2 + root.width/2
+      menu.anchor.rect.y = mapToItem(root, 0, 0).y + root.parentWindow.height + 5
       menu.toggle()
     }
   }

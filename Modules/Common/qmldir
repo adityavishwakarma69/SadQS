@@ -3,3 +3,4 @@ Slider 1.0 Slider.qml
 StyledText 1.0 StyledText.qml
 Overlay 1.0 Overlay.qml
 TextInputPopup 1.0 TextInputPopup.qml
+Tooltip 1.0 Tooltip.qml

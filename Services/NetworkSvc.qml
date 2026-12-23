@@ -1,37 +1,45 @@
 pragma Singleton
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import Quickshell.Networking
 
-Item {
+Singleton {
   id: root
   property string primaryInterface: ""
   property var primaryDevice: Networking.devices.values.find(d => d.name === primaryInterface)
+  property bool pending: false
+
+  function refresh() {
+    if (fetchPrimary.running) pending = true
+    else fetchPrimary.running = true
+  }
 
   Process {
-    id: dbusMonitor
     running: true
-    command: ["dbus-monitor", "--system",
-      "type='signal',interface='org.freedesktop.NetworkManager'"]
-    stdout: SplitParser {
-      onRead: data => delayTimer.restart()
-    }
+    command: ["ip", "monitor", "route"]
+    // start(), not restart(): a stream of events can't keep postponing it
+    stdout: SplitParser { onRead: debounce.start() }
   }
 
   Timer {
-    id: delayTimer
-    interval: 5000
-    onTriggered: {
-        fetchPrimary.running = true
-      }
+    id: debounce
+    interval: 200
+    onTriggered: root.refresh()
   }
 
   Process {
     id: fetchPrimary
-    running: true  // run once on startup too
-    command: ["sh", "-c", "ip route get 1.1.1.1 2>/dev/null | grep -oP 'dev \\K\\S+'"]
+    running: true
+    command: ["ip", "route", "get", "1.1.1.1"]
     stdout: StdioCollector {
-      onStreamFinished: root.primaryInterface = this.text.trim()
+      onStreamFinished: root.primaryInterface = this.text.match(/\bdev (\S+)/)?.[1] ?? ""
+    }
+    onRunningChanged: {
+      if (root.pending) {
+        root.pending = false
+        Qt.callLater(root.refresh)
+      }
     }
   }
 }

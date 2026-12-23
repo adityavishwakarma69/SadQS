@@ -2,10 +2,11 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import "Modules/Visualizer"
+import "Modules/Powermenu"
 import "Modules/Bar"
 import "Modules/Launcher"
-import "Modules/Menu"
-import "Modules/Common"
+import "Modules/Polkit"
 
 ShellRoot{
   Bar{}
@@ -22,6 +23,18 @@ ShellRoot{
       launcher.toggle()
     }
   }
+
+  Polkit{}
+  Visualizer{}
+  Powermenu{
+    id: powermenu
+  }
+
+  IpcHandler {
+    target: "powermenu"
+    function toggle(): void { powermenu.open = !powermenu.open }
+  }
+
   /*IpcHandler{
     target: "wifiMenu"
     function toggle():void{

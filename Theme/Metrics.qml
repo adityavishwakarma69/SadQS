@@ -72,4 +72,35 @@ QtObject {
     readonly property real fieldRadius: 5
     readonly property real borderWidth: 1.5
   }
+  readonly property QtObject tooltip: QtObject{
+    readonly property int textPadding: 5
+  }
+  readonly property QtObject notification: QtObject{
+    readonly property QtObject card: QtObject{
+      readonly property int maxTextWidth: 300
+      readonly property int padding: 8
+      readonly property int spacing: 8
+      readonly property real radius: 5
+      readonly property real borderWidth: 1.5
+      readonly property int contentSpacing: 8
+      readonly property QtObject action: QtObject{  
+        readonly property int padding: 5
+        readonly property int radius: 5
+      }
+    }
+  }
+  readonly property QtObject visualizer: QtObject{
+    readonly property int barRadius: 3
+    readonly property int barSpacing: 6
+  }
+  readonly property QtObject powermenu: QtObject{
+    readonly property int spacing: 15
+    readonly property int width: 260
+    readonly property int height: 72
+    readonly property int radius: 10 
+    readonly property int borderWidth: 2
+    readonly property int textIconBoxWidth: 36
+    readonly property int textIconSize: 28
+    readonly property int textSize: 20
+  }
 }

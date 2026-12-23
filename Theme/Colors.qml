@@ -4,154 +4,154 @@ import QtQuick
 
 QtObject {
 	
-		readonly property color cBackground: "#1a1112"
-		readonly property color cBackgroundAlpha: "#E61A1112"
+		readonly property color cBackground: "#1a110f"
+		readonly property color cBackgroundAlpha: "#D91A110F"
 	
 		readonly property color cError: "#ffb4ab"
-		readonly property color cErrorAlpha: "#E6FFB4AB"
+		readonly property color cErrorAlpha: "#D9FFB4AB"
 	
 		readonly property color cErrorContainer: "#93000a"
-		readonly property color cErrorContainerAlpha: "#E693000A"
+		readonly property color cErrorContainerAlpha: "#D993000A"
 	
-		readonly property color cInverseOnSurface: "#382e2e"
-		readonly property color cInverseOnSurfaceAlpha: "#E6382E2E"
+		readonly property color cInverseOnSurface: "#392e2c"
+		readonly property color cInverseOnSurfaceAlpha: "#D9392E2C"
 	
-		readonly property color cInversePrimary: "#8f4a50"
-		readonly property color cInversePrimaryAlpha: "#E68F4A50"
+		readonly property color cInversePrimary: "#904b3b"
+		readonly property color cInversePrimaryAlpha: "#D9904B3B"
 	
-		readonly property color cInverseSurface: "#f0dedf"
-		readonly property color cInverseSurfaceAlpha: "#E6F0DEDF"
+		readonly property color cInverseSurface: "#f1dfdb"
+		readonly property color cInverseSurfaceAlpha: "#D9F1DFDB"
 	
-		readonly property color cOnBackground: "#f0dedf"
-		readonly property color cOnBackgroundAlpha: "#E6F0DEDF"
+		readonly property color cOnBackground: "#f1dfdb"
+		readonly property color cOnBackgroundAlpha: "#D9F1DFDB"
 	
 		readonly property color cOnError: "#690005"
-		readonly property color cOnErrorAlpha: "#E6690005"
+		readonly property color cOnErrorAlpha: "#D9690005"
 	
 		readonly property color cOnErrorContainer: "#ffdad6"
-		readonly property color cOnErrorContainerAlpha: "#E6FFDAD6"
+		readonly property color cOnErrorContainerAlpha: "#D9FFDAD6"
 	
-		readonly property color cOnPrimary: "#561d24"
-		readonly property color cOnPrimaryAlpha: "#E6561D24"
+		readonly property color cOnPrimary: "#561f12"
+		readonly property color cOnPrimaryAlpha: "#D9561F12"
 	
-		readonly property color cOnPrimaryContainer: "#ffdadb"
-		readonly property color cOnPrimaryContainerAlpha: "#E6FFDADB"
+		readonly property color cOnPrimaryContainer: "#ffdad2"
+		readonly property color cOnPrimaryContainerAlpha: "#D9FFDAD2"
 	
-		readonly property color cOnPrimaryFixed: "#3b0811"
-		readonly property color cOnPrimaryFixedAlpha: "#E63B0811"
+		readonly property color cOnPrimaryFixed: "#3a0a02"
+		readonly property color cOnPrimaryFixedAlpha: "#D93A0A02"
 	
-		readonly property color cOnPrimaryFixedVariant: "#72333a"
-		readonly property color cOnPrimaryFixedVariantAlpha: "#E672333A"
+		readonly property color cOnPrimaryFixedVariant: "#733426"
+		readonly property color cOnPrimaryFixedVariantAlpha: "#D9733426"
 	
-		readonly property color cOnSecondary: "#44292b"
-		readonly property color cOnSecondaryAlpha: "#E644292B"
+		readonly property color cOnSecondary: "#442a23"
+		readonly property color cOnSecondaryAlpha: "#D9442A23"
 	
-		readonly property color cOnSecondaryContainer: "#ffdadb"
-		readonly property color cOnSecondaryContainerAlpha: "#E6FFDADB"
+		readonly property color cOnSecondaryContainer: "#ffdad2"
+		readonly property color cOnSecondaryContainerAlpha: "#D9FFDAD2"
 	
-		readonly property color cOnSecondaryFixed: "#2c1517"
-		readonly property color cOnSecondaryFixedAlpha: "#E62C1517"
+		readonly property color cOnSecondaryFixed: "#2c1510"
+		readonly property color cOnSecondaryFixedAlpha: "#D92C1510"
 	
-		readonly property color cOnSecondaryFixedVariant: "#5c3f41"
-		readonly property color cOnSecondaryFixedVariantAlpha: "#E65C3F41"
+		readonly property color cOnSecondaryFixedVariant: "#5d3f39"
+		readonly property color cOnSecondaryFixedVariantAlpha: "#D95D3F39"
 	
-		readonly property color cOnSurface: "#f0dedf"
-		readonly property color cOnSurfaceAlpha: "#E6F0DEDF"
+		readonly property color cOnSurface: "#f1dfdb"
+		readonly property color cOnSurfaceAlpha: "#D9F1DFDB"
 	
-		readonly property color cOnSurfaceVariant: "#d7c1c2"
-		readonly property color cOnSurfaceVariantAlpha: "#E6D7C1C2"
+		readonly property color cOnSurfaceVariant: "#d8c2bd"
+		readonly property color cOnSurfaceVariantAlpha: "#D9D8C2BD"
 	
-		readonly property color cOnTertiary: "#432c06"
-		readonly property color cOnTertiaryAlpha: "#E6432C06"
+		readonly property color cOnTertiary: "#3c2f04"
+		readonly property color cOnTertiaryAlpha: "#D93C2F04"
 	
-		readonly property color cOnTertiaryContainer: "#ffddb4"
-		readonly property color cOnTertiaryContainerAlpha: "#E6FFDDB4"
+		readonly property color cOnTertiaryContainer: "#f8e1a6"
+		readonly property color cOnTertiaryContainerAlpha: "#D9F8E1A6"
 	
-		readonly property color cOnTertiaryFixed: "#291800"
-		readonly property color cOnTertiaryFixedAlpha: "#E6291800"
+		readonly property color cOnTertiaryFixed: "#241a00"
+		readonly property color cOnTertiaryFixedAlpha: "#D9241A00"
 	
-		readonly property color cOnTertiaryFixedVariant: "#5d421b"
-		readonly property color cOnTertiaryFixedVariantAlpha: "#E65D421B"
+		readonly property color cOnTertiaryFixedVariant: "#544519"
+		readonly property color cOnTertiaryFixedVariantAlpha: "#D9544519"
 	
-		readonly property color cOutline: "#9f8c8d"
-		readonly property color cOutlineAlpha: "#E69F8C8D"
+		readonly property color cOutline: "#a08c88"
+		readonly property color cOutlineAlpha: "#D9A08C88"
 	
-		readonly property color cOutlineVariant: "#524344"
-		readonly property color cOutlineVariantAlpha: "#E6524344"
+		readonly property color cOutlineVariant: "#534340"
+		readonly property color cOutlineVariantAlpha: "#D9534340"
 	
-		readonly property color cPrimary: "#ffb2b8"
-		readonly property color cPrimaryAlpha: "#E6FFB2B8"
+		readonly property color cPrimary: "#ffb4a3"
+		readonly property color cPrimaryAlpha: "#D9FFB4A3"
 	
-		readonly property color cPrimaryContainer: "#72333a"
-		readonly property color cPrimaryContainerAlpha: "#E672333A"
+		readonly property color cPrimaryContainer: "#733426"
+		readonly property color cPrimaryContainerAlpha: "#D9733426"
 	
-		readonly property color cPrimaryFixed: "#ffdadb"
-		readonly property color cPrimaryFixedAlpha: "#E6FFDADB"
+		readonly property color cPrimaryFixed: "#ffdad2"
+		readonly property color cPrimaryFixedAlpha: "#D9FFDAD2"
 	
-		readonly property color cPrimaryFixedDim: "#ffb2b8"
-		readonly property color cPrimaryFixedDimAlpha: "#E6FFB2B8"
+		readonly property color cPrimaryFixedDim: "#ffb4a3"
+		readonly property color cPrimaryFixedDimAlpha: "#D9FFB4A3"
 	
 		readonly property color cScrim: "#000000"
-		readonly property color cScrimAlpha: "#E6000000"
+		readonly property color cScrimAlpha: "#D9000000"
 	
-		readonly property color cSecondary: "#e6bdbe"
-		readonly property color cSecondaryAlpha: "#E6E6BDBE"
+		readonly property color cSecondary: "#e7bdb4"
+		readonly property color cSecondaryAlpha: "#D9E7BDB4"
 	
-		readonly property color cSecondaryContainer: "#5c3f41"
-		readonly property color cSecondaryContainerAlpha: "#E65C3F41"
+		readonly property color cSecondaryContainer: "#5d3f39"
+		readonly property color cSecondaryContainerAlpha: "#D95D3F39"
 	
-		readonly property color cSecondaryFixed: "#ffdadb"
-		readonly property color cSecondaryFixedAlpha: "#E6FFDADB"
+		readonly property color cSecondaryFixed: "#ffdad2"
+		readonly property color cSecondaryFixedAlpha: "#D9FFDAD2"
 	
-		readonly property color cSecondaryFixedDim: "#e6bdbe"
-		readonly property color cSecondaryFixedDimAlpha: "#E6E6BDBE"
+		readonly property color cSecondaryFixedDim: "#e7bdb4"
+		readonly property color cSecondaryFixedDimAlpha: "#D9E7BDB4"
 	
 		readonly property color cShadow: "#000000"
-		readonly property color cShadowAlpha: "#E6000000"
+		readonly property color cShadowAlpha: "#D9000000"
 	
-		readonly property color cSourceColor: "#914a51"
-		readonly property color cSourceColorAlpha: "#E6914A51"
+		readonly property color cSourceColor: "#fd7a5c"
+		readonly property color cSourceColorAlpha: "#D9FD7A5C"
 	
-		readonly property color cSurface: "#1a1112"
-		readonly property color cSurfaceAlpha: "#E61A1112"
+		readonly property color cSurface: "#1a110f"
+		readonly property color cSurfaceAlpha: "#D91A110F"
 	
-		readonly property color cSurfaceBright: "#413737"
-		readonly property color cSurfaceBrightAlpha: "#E6413737"
+		readonly property color cSurfaceBright: "#423734"
+		readonly property color cSurfaceBrightAlpha: "#D9423734"
 	
-		readonly property color cSurfaceContainer: "#271d1e"
-		readonly property color cSurfaceContainerAlpha: "#E6271D1E"
+		readonly property color cSurfaceContainer: "#271d1b"
+		readonly property color cSurfaceContainerAlpha: "#D9271D1B"
 	
-		readonly property color cSurfaceContainerHigh: "#312828"
-		readonly property color cSurfaceContainerHighAlpha: "#E6312828"
+		readonly property color cSurfaceContainerHigh: "#322825"
+		readonly property color cSurfaceContainerHighAlpha: "#D9322825"
 	
-		readonly property color cSurfaceContainerHighest: "#3d3233"
-		readonly property color cSurfaceContainerHighestAlpha: "#E63D3233"
+		readonly property color cSurfaceContainerHighest: "#3d3230"
+		readonly property color cSurfaceContainerHighestAlpha: "#D93D3230"
 	
-		readonly property color cSurfaceContainerLow: "#22191a"
-		readonly property color cSurfaceContainerLowAlpha: "#E622191A"
+		readonly property color cSurfaceContainerLow: "#231917"
+		readonly property color cSurfaceContainerLowAlpha: "#D9231917"
 	
-		readonly property color cSurfaceContainerLowest: "#140c0d"
-		readonly property color cSurfaceContainerLowestAlpha: "#E6140C0D"
+		readonly property color cSurfaceContainerLowest: "#140c0a"
+		readonly property color cSurfaceContainerLowestAlpha: "#D9140C0A"
 	
-		readonly property color cSurfaceDim: "#1a1112"
-		readonly property color cSurfaceDimAlpha: "#E61A1112"
+		readonly property color cSurfaceDim: "#1a110f"
+		readonly property color cSurfaceDimAlpha: "#D91A110F"
 	
-		readonly property color cSurfaceTint: "#ffb2b8"
-		readonly property color cSurfaceTintAlpha: "#E6FFB2B8"
+		readonly property color cSurfaceTint: "#ffb4a3"
+		readonly property color cSurfaceTintAlpha: "#D9FFB4A3"
 	
-		readonly property color cSurfaceVariant: "#524344"
-		readonly property color cSurfaceVariantAlpha: "#E6524344"
+		readonly property color cSurfaceVariant: "#534340"
+		readonly property color cSurfaceVariantAlpha: "#D9534340"
 	
-		readonly property color cTertiary: "#e7c08e"
-		readonly property color cTertiaryAlpha: "#E6E7C08E"
+		readonly property color cTertiary: "#dbc58c"
+		readonly property color cTertiaryAlpha: "#D9DBC58C"
 	
-		readonly property color cTertiaryContainer: "#5d421b"
-		readonly property color cTertiaryContainerAlpha: "#E65D421B"
+		readonly property color cTertiaryContainer: "#544519"
+		readonly property color cTertiaryContainerAlpha: "#D9544519"
 	
-		readonly property color cTertiaryFixed: "#ffddb4"
-		readonly property color cTertiaryFixedAlpha: "#E6FFDDB4"
+		readonly property color cTertiaryFixed: "#f8e1a6"
+		readonly property color cTertiaryFixedAlpha: "#D9F8E1A6"
 	
-		readonly property color cTertiaryFixedDim: "#e7c08e"
-		readonly property color cTertiaryFixedDimAlpha: "#E6E7C08E"
+		readonly property color cTertiaryFixedDim: "#dbc58c"
+		readonly property color cTertiaryFixedDimAlpha: "#D9DBC58C"
 	
 }

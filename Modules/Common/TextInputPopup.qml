@@ -10,11 +10,12 @@ Overlay {
   implicitHeight: Math.max(1, container.height)
   color: "transparent"
 
-  required property string placeholder
+  property string title: ""
+  required property string placeholderText
   property var echoMode: TextInput.Normal
   signal returnValue(value: string)
+  signal cancel()
 
-  property string labelText: ""
   Rectangle {
     id: container
     color: Colors.cSurface
@@ -31,7 +32,7 @@ Overlay {
       spacing: anchors.margins
       StyledText {
         visible: !(root.labelText === "")
-        text: root.labelText
+        text: root.title
         font.pixelSize: Typography.font.size.normal
         Layout.maximumWidth: Metrics.textInputPopup.maxTextWidth
         wrapMode: Text.Wrap
@@ -41,7 +42,7 @@ Overlay {
         focus: root.visible
         echoMode: root.echoMode
         Layout.fillWidth: true
-        placeholderText: root.placeholder
+        placeholderText: root.placeholderText
         font.pixelSize: Typography.font.size.normal
         color: Colors.cOnSurface
         background: Rectangle {
@@ -50,12 +51,11 @@ Overlay {
         }
         Keys.onEscapePressed: {
           clear()
-          root.close()
+          root.cancel()
         }
         Keys.onReturnPressed: {
           root.returnValue(this.text)
           clear()
-          root.close()
         }
       }
     }

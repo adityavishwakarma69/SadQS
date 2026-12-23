@@ -14,7 +14,7 @@ Row {
       id: delegateRoot
       required property var model
       text: model.index
-      visible: model.index < NiriSvc.workspaces.count
+      //visible: model.index < NiriSvc.workspaces.count
       color: model.isFocused ? Colors.cPrimary : Colors.cOnSurface
       font.pixelSize: Typography.font.size.normal
       leftPadding: Metrics.bar.widget.innerMargin.x 

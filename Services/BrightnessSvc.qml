@@ -1,9 +1,10 @@
 import QtQuick
 import Quickshell.Io
+import Quickshell
 
 pragma Singleton
 
-Item {
+Singleton {
   id: root
   property int brightness: 0
   property int maxBrightness: 100

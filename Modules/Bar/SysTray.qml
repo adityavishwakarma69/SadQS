@@ -4,8 +4,6 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import QtQuick
-import QtQuick.Layouts
-import Modules.Common
 import Theme
 
 Row {
@@ -16,11 +14,6 @@ Row {
   bottomPadding: Metrics.bar.widget.padding.y 
   spacing: Metrics.bar.widget.innerMargin.x
   visible: SystemTray.items.values.length > 0
-
-  StyledText {
-    text: "「"
-  }
-
   Repeater {
     id: repeater
     model: SystemTray.items
@@ -49,8 +42,5 @@ Row {
         }
       }
     }
-  }
-StyledText {
-    text: "」"
   }
 }

@@ -1,6 +1,5 @@
 import Quickshell
 import QtQuick
-import QtQuick.Layouts
 import Theme
 
 PanelWindow {
@@ -41,6 +40,7 @@ PanelWindow {
       anchors.verticalCenter: parent.verticalCenter
       // widgets
       Clock{}
+      Noti{}
     }
 
     // right widgets
@@ -49,7 +49,7 @@ PanelWindow {
       anchors.verticalCenter: parent.verticalCenter
       // widgets
       SysTray{}
-      Network{}
+      Network{parentWindow: bar}
       PwVol{}
       Backlight{}
       Battery{}

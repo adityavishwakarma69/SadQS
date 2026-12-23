@@ -74,11 +74,11 @@ Overlay {
         property var filteredApps: {
           let apps = root.apps.values;
           let search = searchInput.text.toLowerCase();
-          let filtered = apps.filter(app => app.name.toLowerCase().includes(search) || (app.comment && app.comment.toLowerCase().includes(search)));
+          let filtered = apps.filter(app => app.name.toLowerCase().includes(search)/* || (app.comment && app.comment.toLowerCase().includes(search))*/);
           return filtered.sort((a, b) => a.name.localeCompare(b.name));
         }
         onFilteredAppsChanged:{
-          //index = 0
+          index = 0
         }
         Keys.onUpPressed: {
           let newIndex = index - 1;
@@ -96,7 +96,7 @@ Overlay {
           root.close();  // close the Overlay
         }
         Keys.onReturnPressed: {
-          filteredApps[index]?.execute();
+          if (filteredApps[index]) root.run(filteredApps[index])
           index = 0
           clear()
           // this must be at last
@@ -172,6 +172,7 @@ Overlay {
               onClicked: {
                 root.close();
                 delegate.modelData.execute();
+                root.run(delegate.modelData)
                 searchInput.index = 0
                 searchInput.clear()
               }
@@ -180,5 +181,17 @@ Overlay {
         }
       }
     }
+  }
+  function run(app : DesktopEntry) {
+    var args = []
+    if (app.runInTerminal) {
+      // TODO : foot -> config.term
+      args = args.concat(["foot", "-e"])
+    }
+    args = args.concat(app.command)
+    Quickshell.execDetached({
+      command: args,
+      workingDirectory: app.workingDirectory !== "" ? app.workingDirectory : Quickshell.env("HOME"),
+    });
   }
 }
