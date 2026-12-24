@@ -7,6 +7,8 @@ import "Modules/Powermenu"
 import "Modules/Bar"
 import "Modules/Launcher"
 import "Modules/Polkit"
+import "Modules/Screen"
+import "Modules/MprisPopup"
 
 ShellRoot{
   Bar{}
@@ -26,6 +28,8 @@ ShellRoot{
 
   Polkit{}
   Visualizer{}
+  Screen{}
+  MprisPopup {}
   Powermenu{
     id: powermenu
   }

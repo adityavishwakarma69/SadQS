@@ -73,7 +73,7 @@ PanelWindow {
           width: Metrics.powermenu.width
           height: Metrics.powermenu.height
           radius: Metrics.powermenu.radius
-          color: win.current === index ? Colors.cPrimary : Colors.cSurface 
+          color: win.current === index ? Colors.cPrimary : Colors.cSurfaceAlpha
           border.width: Metrics.powermenu.borderWidth
           border.color: Colors.cPrimary
 
