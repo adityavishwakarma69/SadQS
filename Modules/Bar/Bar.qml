@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import Theme
 import Config as C
+import Modules.Notification
 
 PanelWindow {
 
@@ -30,6 +31,7 @@ PanelWindow {
     Row {
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
+      spacing: C.BarConfig.adapter.widget.margin.x
       // widgets
       WorkspacesNiri{}
       WindowNiri{}
@@ -39,14 +41,18 @@ PanelWindow {
     Row {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.verticalCenter: parent.verticalCenter
+      spacing: C.BarConfig.adapter.widget.margin.x
       // widgets
+      IdleInhibitorWidget { targetWindow: bar }
       Clock{}
+      NotificationWidget{}
     }
 
     // right widgets
     Row {
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
+      spacing: C.BarConfig.adapter.widget.margin.x
       // widgets
       SysTray{}
       Network{parentWindow: bar}
@@ -56,6 +62,8 @@ PanelWindow {
     }
     
   }
+  NotificationCenter {}
+
   anchors.top: true
   anchors.right: true
   anchors.left: true

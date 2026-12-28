@@ -6,6 +6,8 @@ singleton CommonConfig 1.0 Common/CommonConfig.qml
 singleton DashboardWidgetConfig 1.0 Screen/DashboardWidgetConfig.qml
 singleton LauncherConfig 1.0 LauncherConfig.qml
 singleton MprisWidgetConfig 1.0 Common/MprisWidgetConfig.qml
+singleton NotificationWidgetConfig 1.0 Bar/NotificationWidgetConfig.qml
+singleton IdleInhibitorWidgetConfig 1.0 Bar/IdleInhibitorWidgetConfig.qml
 singleton MprisPopupConfig 1.0 MprisPopupConfig.qml
 singleton NotificationConfig 1.0 NotificationConfig.qml
 singleton PowermenuConfig 1.0 PowermenuConfig.qml

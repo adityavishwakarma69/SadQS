@@ -2,6 +2,7 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import Services
 import "Modules/Visualizer"
 import "Modules/Powermenu"
 import "Modules/Bar"
@@ -10,6 +11,7 @@ import "Modules/Polkit"
 import "Modules/Screen"
 import "Modules/MprisPopup"
 import "Modules/Wallpaper"
+import "Modules/Notification"
 
 ShellRoot{
   IpcHandler {
@@ -32,6 +34,11 @@ ShellRoot{
   Screen{}
   MprisPopup {}
   Wallpaper { id: wallpapers }
+  NotificationCards {}
+  IpcHandler {
+    target: "notification-center"
+    function toggle(): void { NotificationSvc.toggleCenter() }
+  }
 
   IpcHandler {
     target: "wallpaper"

@@ -74,9 +74,26 @@ Overlay {
         property int index: 0
         property var filteredApps: {
           let apps = root.apps.values;
-          let search = searchInput.text.toLowerCase();
-          let filtered = apps.filter(app => app.name.toLowerCase().includes(search)/* || (app.comment && app.comment.toLowerCase().includes(search))*/);
-          return filtered.sort((a, b) => a.name.localeCompare(b.name));
+          let search = searchInput.text.trim().toLowerCase();
+          let filtered = apps.filter(app => {
+            let name = (app.name || "").toLowerCase();
+            let description = (app.comment || "").toLowerCase();
+            return name.includes(search) || description.includes(search);
+          });
+          return filtered.sort((a, b) => {
+            let nameA = (a.name || "").toLowerCase();
+            let nameB = (b.name || "").toLowerCase();
+            let descriptionA = (a.comment || "").toLowerCase();
+            let descriptionB = (b.comment || "").toLowerCase();
+            let rank = app => {
+              let nameIndex = (app.name || "").toLowerCase().indexOf(search);
+              if (nameIndex >= 0) return nameIndex;
+              return 1000 + (app.comment || "").toLowerCase().indexOf(search);
+            };
+            return rank(a) - rank(b)
+              || nameA.localeCompare(nameB)
+              || descriptionA.localeCompare(descriptionB);
+          });
         }
         onFilteredAppsChanged:{
           index = 0

@@ -1,0 +1,3 @@
+module Modules.Notification
+NotificationCenter 1.0 NotificationCenter.qml
+NotificationCards 1.0 NotificationCards.qml

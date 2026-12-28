@@ -1,14 +1,42 @@
 {
   "card": {
+    "width": 360,
     "maxTextWidth": 300,
-    "padding": 8,
+    "padding": 12,
     "spacing": 8,
-    "radius": 5,
+    "radius": 12,
     "borderWidth": 1.5,
     "contentSpacing": 8,
+    "iconSize": 32,
+    "popupDuration": 6000,
+    "popupSpacing": 10,
+    "popupMargin": 40,
+    "anchor": "top-center",
+    "enterDuration": 180,
+    "exitDuration": 160,
+    "closedScale": 0.96,
+    "closedYOffset": 8,
+    "maxPopupCards": 4,
+    "textSpacing": 2,
     "action": {
       "padding": 5,
       "radius": 5
     }
+  },
+  "center": {
+    "width": 440,
+    "height": 560,
+    "headerSpacing": 12,
+    "anchor": "top-center",
+    "marginX": 24,
+    "marginY": 40,
+    "toggleSpacing": 8,
+    "toggleHeight": 68,
+    "togglePadding": 8,
+    "toggleIconSize": 20,
+    "toggleRadius": 10,
+    "enterDuration": 180,
+    "exitDuration": 140,
+    "closedScale": 0.94
   }
 }
