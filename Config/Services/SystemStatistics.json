@@ -1,0 +1,4 @@
+{
+  "pollInterval": 2000,
+  "updateCheckInterval": 3600000
+}

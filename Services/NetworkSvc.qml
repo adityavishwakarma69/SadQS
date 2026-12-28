@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Networking
+import Config as C
 
 Singleton {
   id: root
@@ -24,7 +25,7 @@ Singleton {
 
   Timer {
     id: debounce
-    interval: 200
+    interval: C.BarConfig.adapter.network.routePollInterval
     onTriggered: root.refresh()
   }
 

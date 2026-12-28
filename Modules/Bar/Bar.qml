@@ -1,15 +1,16 @@
 import Quickshell
 import QtQuick
 import Theme
+import Config as C
 
 PanelWindow {
 
   // bar margin
   margins {
-    right: Metrics.bar.margin.right
-    left: Metrics.bar.margin.left
-    top: Metrics.bar.margin.top
-    bottom: Metrics.bar.margin.bottom
+    right: C.BarConfig.adapter.margin.right
+    left: C.BarConfig.adapter.margin.left
+    top: C.BarConfig.adapter.margin.top
+    bottom: C.BarConfig.adapter.margin.bottom
   }
 
   id: bar
@@ -18,10 +19,10 @@ PanelWindow {
     id: root
     anchors.fill: parent
     // bar padding
-    anchors.leftMargin: Metrics.bar.padding.left
-    anchors.rightMargin: Metrics.bar.padding.right
-    anchors.topMargin: Metrics.bar.padding.top
-    anchors.bottomMargin: Metrics.bar.padding.bottom
+    anchors.leftMargin: C.BarConfig.adapter.padding.left
+    anchors.rightMargin: C.BarConfig.adapter.padding.right
+    anchors.topMargin: C.BarConfig.adapter.padding.top
+    anchors.bottomMargin: C.BarConfig.adapter.padding.bottom
 
     color: "transparent"
 
@@ -40,7 +41,6 @@ PanelWindow {
       anchors.verticalCenter: parent.verticalCenter
       // widgets
       Clock{}
-      Noti{}
     }
 
     // right widgets
@@ -59,6 +59,6 @@ PanelWindow {
   anchors.top: true
   anchors.right: true
   anchors.left: true
-  implicitHeight: Metrics.bar.height
-  color: Colors.cSurfaceAlpha
+  implicitHeight: C.BarConfig.adapter.height
+  color: Colors.fromJson(Colors.adapter.cSurfaceAlpha)
 }

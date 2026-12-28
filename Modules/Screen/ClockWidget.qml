@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Theme
+import Config as C
 
 Item {
     implicitWidth: column.implicitWidth
@@ -12,28 +13,28 @@ Item {
     }
 
     Rectangle {
-      color: Colors.cSurfaceContainerAlpha;
+      color: Colors.fromJson(Colors.adapter.cSurfaceContainerAlpha);
       width: childrenRect.width
       height: childrenRect.height
-      radius: 10
-      border.width: 2
-      border.color: Colors.cOutlineVariant
+      radius: C.ClockWidgetConfig.adapter.radius
+      border.width: C.ClockWidgetConfig.adapter.borderWidth
+      border.color: Colors.adapter.cOutlineVariant
         Column {
             id: column
-            spacing: 0
-            padding: 10
+            spacing: C.ClockWidgetConfig.adapter.columnSpacing
+            padding: C.ClockWidgetConfig.adapter.padding
 
             Text {
                 text: Qt.formatDateTime(clock.date, "HH:mm")
-                color: Colors.cPrimary
-                font.pixelSize: 96
+                color: Colors.adapter.cPrimary
+                font.pixelSize: C.ClockWidgetConfig.adapter.timeFontSize
                 font.bold: true
             }
 
             Text {
                 text: Qt.formatDateTime(clock.date, "dddd, d MMMM")
-                color: Colors.cOnSurface
-                font.pixelSize: 22
+                color: Colors.adapter.cOnSurface
+                font.pixelSize: C.ClockWidgetConfig.adapter.dateFontSize
             }
         }
     }

@@ -4,6 +4,7 @@ import Quickshell.Services.UPower
 import Quickshell.Widgets
 import Modules.Common
 import Theme
+import Config as C
 
 Item {
   id: root
@@ -11,39 +12,39 @@ Item {
   implicitHeight: content.height
   Row {
     id: content
-    leftPadding: Metrics.bar.widget.padding.x
-    rightPadding: Metrics.bar.widget.padding.x
-    topPadding: Metrics.bar.widget.padding.y
-    bottomPadding: Metrics.bar.widget.padding.y 
+    leftPadding: C.BarConfig.adapter.widget.padding.x
+    rightPadding: C.BarConfig.adapter.widget.padding.x
+    topPadding: C.BarConfig.adapter.widget.padding.y
+    bottomPadding: C.BarConfig.adapter.widget.padding.y
     property UPowerDevice powerDevice: UPower.displayDevice  
     property bool isBattery: powerDevice.isLaptopBattery
     property var powerState: powerDevice.state;
-    spacing: Metrics.bar.widget.innerMargin.x
+    spacing: C.BarConfig.adapter.widget.innerMargin.x
     IconImage {
       property int batteryLevel: {
-        let level = Math.floor(parent.powerDevice.percentage * 10) * 10
+        let level = Math.floor(parent.powerDevice.percentage * C.BarConfig.adapter.battery.levelSteps) * C.BarConfig.adapter.battery.chargedLevel / C.BarConfig.adapter.battery.levelSteps
         return level.toFixed(0)
       }
       property string iconSuffix: {
         if (parent.powerState === UPowerDeviceState.Charging || parent.powerState === UPowerDeviceState.FullyCharged) {
-          if(batteryLevel === 100) return "-charged-symbolic"
+          if(batteryLevel === C.BarConfig.adapter.battery.chargedLevel) return "-charged-symbolic"
           return "-charging-symbolic"
         }
         return "-symbolic"  // discharging
       }
       source: "image://icon/battery-level-" + batteryLevel + iconSuffix
-      implicitSize: Metrics.iconSizeSmall
+      implicitSize: C.CommonConfig.adapter.iconSizeSmall
 
       // Color multiplication
       MultiEffect {
         property color effectColor: {
-          if (parent.batteryLevel <= 20) return Colors.cError
-          if (parent.batteryLevel > 20 && content.powerState === UPowerDeviceState.Charging) return Colors.cError
-          return Colors.cOnSurface
+          if (parent.batteryLevel <= C.BarConfig.adapter.battery.lowThreshold) return Colors.adapter.cError
+          if (parent.batteryLevel > C.BarConfig.adapter.battery.lowThreshold && content.powerState === UPowerDeviceState.Charging) return Colors.adapter.cError
+          return Colors.adapter.cOnSurface
         }
         property real effectWeight: {
-          if (parent.batteryLevel <= 20) return 1
-          return 0.3 
+          if (parent.batteryLevel <= C.BarConfig.adapter.battery.lowThreshold) return C.BarConfig.adapter.battery.lowEffectWeight
+          return C.BarConfig.adapter.battery.chargingEffectWeight
         }
         anchors.fill: parent
         source: parent
@@ -54,8 +55,8 @@ Item {
 
     StyledText {
       visible: parent.isBattery
-      property color textColor: parent.powerDevice.percentage <= 0.2 ? Colors.cError : Colors.cOnSurface
-      text: (parent.isBattery ? (parent.powerDevice.percentage * 100).toFixed(0) + "%" : "")
+      property color textColor: parent.powerDevice.percentage * C.BarConfig.adapter.battery.chargedLevel <= C.BarConfig.adapter.battery.lowThreshold ? Colors.adapter.cError : Colors.adapter.cOnSurface
+      text: (parent.isBattery ? (parent.powerDevice.percentage * C.BarConfig.adapter.battery.percentScale).toFixed(0) + "%" : "")
       color: textColor
     }
   }

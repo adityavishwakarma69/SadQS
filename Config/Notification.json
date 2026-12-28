@@ -1,0 +1,14 @@
+{
+  "card": {
+    "maxTextWidth": 300,
+    "padding": 8,
+    "spacing": 8,
+    "radius": 5,
+    "borderWidth": 1.5,
+    "contentSpacing": 8,
+    "action": {
+      "padding": 5,
+      "radius": 5
+    }
+  }
+}

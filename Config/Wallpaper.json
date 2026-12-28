@@ -1,0 +1,13 @@
+{
+  "previewWidthRatio": 0.8,
+  "previewHeightRatio": 0.8,
+  "cellWidth": 260,
+  "cellHeight": 160,
+  "tileInset": 12,
+  "borderWidth": 3,
+  "imageMargin": 3,
+  "sourceWidth": 500,
+  "emptyFontSize": 18,
+  "matugenOpacity": 0.8,
+  "matugenSourceColorIndex": 1
+}

@@ -1,0 +1,18 @@
+{
+  "width": 300,
+  "height": 300,
+  "borderWidth": 1.5,
+  "closedScale": 0.2,
+  "animationDuration": 150,
+  "content": {
+    "margin": 5,
+    "padding": 5,
+    "radius": 5
+  },
+  "field": {
+    "padding": 5,
+    "radius": 5
+  },
+  "iconSize": 25,
+  "radius": 10
+}

@@ -1,0 +1,62 @@
+{
+  "height": 30,
+  "padding": {
+    "left": 5,
+    "right": 5,
+    "top": 0,
+    "bottom": 0
+  },
+  "margin": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+  },
+  "widget": {
+    "margin": {
+      "x": 6,
+      "y": 0
+    },
+    "innerMargin": {
+      "x": 4,
+      "y": 0
+    },
+    "padding": {
+      "x": 4,
+      "y": 0
+    }
+  },
+  "network": {
+    "signalWeak": 0.3,
+    "signalOkay": 0.6,
+    "signalGood": 0.8,
+    "signalExcellent": 1,
+    "percentScale": 100,
+    "menuBottomOffset": 5,
+    "routePollInterval": 200
+  },
+  "battery": {
+    "levelSteps": 10,
+    "lowThreshold": 20,
+    "chargedLevel": 100,
+    "percentScale": 100,
+    "chargingEffectWeight": 0.3,
+    "lowEffectWeight": 1
+  },
+  "brightness": {
+    "minimum": 10,
+    "percentScale": 100,
+    "offThreshold": 10,
+    "lowThreshold": 30,
+    "mediumThreshold": 60,
+    "wheelStep": 0.01,
+    "pollInterval": 1000
+  },
+  "volume": {
+    "lowThreshold": 0.2,
+    "mediumThreshold": 0.5,
+    "wheelStep": 0.01,
+    "percentScale": 100
+  },
+  "windowTitleMaxWidth": 300
+}

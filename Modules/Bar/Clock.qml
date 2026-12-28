@@ -2,13 +2,14 @@ import QtQuick
 import Modules.Common
 import Quickshell
 import Theme
+import Config as C
 
 StyledText {
   id: root
-  leftPadding: Metrics.bar.widget.padding.x
-  rightPadding: Metrics.bar.widget.padding.x
-  topPadding: Metrics.bar.widget.padding.y
-  bottomPadding: Metrics.bar.widget.padding.y 
+  leftPadding: C.BarConfig.adapter.widget.padding.x
+  rightPadding: C.BarConfig.adapter.widget.padding.x
+  topPadding: C.BarConfig.adapter.widget.padding.y
+  bottomPadding: C.BarConfig.adapter.widget.padding.y
   text: Qt.formatDateTime(clock.date, "hh:mm AP")
   SystemClock {
     id: clock

@@ -1,0 +1,6 @@
+{
+  "settleInterval": 300,
+  "hideInterval": 2500,
+  "topMargin": 20,
+  "fadeDuration": 250
+}

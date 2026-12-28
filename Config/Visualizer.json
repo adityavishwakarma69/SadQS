@@ -1,0 +1,8 @@
+{
+  "barRadius": 3,
+  "barSpacing": 5,
+  "retryInterval": 2000,
+  "height": 300,
+  "minimumBarHeight": 1,
+  "inputScale": 1000
+}

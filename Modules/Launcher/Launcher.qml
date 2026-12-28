@@ -7,16 +7,17 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import Theme
 import Modules.Common
+import Config as C
 
 Overlay {
   id: root
   color: "transparent"
-  implicitWidth: Metrics.launcher.width
-  implicitHeight: Metrics.launcher.height
+  implicitWidth: C.LauncherConfig.adapter.width
+  implicitHeight: C.LauncherConfig.adapter.height
 
-  property int contentPadding: Metrics.launcher.content.padding
-  property int contentSpacing: Metrics.launcher.content.margin
-  property int iconSize: Metrics.launcher.iconSize
+  property int contentPadding: C.LauncherConfig.adapter.content.padding
+  property int contentSpacing: C.LauncherConfig.adapter.content.margin
+  property int iconSize: C.LauncherConfig.adapter.iconSize
   property var apps: DesktopEntries.applications
   onVisibleChanged: {
     if (visible) {
@@ -34,18 +35,18 @@ Overlay {
   Rectangle {
     id: content
     anchors.fill: parent
-    color: Colors.cSurfaceAlpha
+    color: Colors.fromJson(Colors.adapter.cSurfaceAlpha)
     opacity: root.visible ? 1 : 0
-    scale: root.visible ? 1 : 0.2
-    border.width: 1.5
-    border.color: Colors.cOutline
-    radius: Metrics.launcher.radius
+    scale: root.visible ? 1 : C.LauncherConfig.adapter.closedScale
+    border.width: C.LauncherConfig.adapter.borderWidth
+    border.color: Colors.adapter.cOutline
+    radius: C.LauncherConfig.adapter.radius
     
     Behavior on opacity {
-        NumberAnimation { duration: 150; easing.type: Easing.OutCirc }
+        NumberAnimation { duration: C.LauncherConfig.adapter.animationDuration; easing.type: Easing.OutCirc }
     }
     Behavior on scale {
-        NumberAnimation { duration: 150; easing.type: Easing.OutCirc }
+        NumberAnimation { duration: C.LauncherConfig.adapter.animationDuration; easing.type: Easing.OutCirc }
     }
 
     ColumnLayout {
@@ -58,16 +59,16 @@ Overlay {
         id: searchInput
         placeholderText: "Search applications..."
         Layout.fillWidth: true
-        bottomPadding: Metrics.launcher.field.padding
-        topPadding: Metrics.launcher.field.padding
-        font.pixelSize: Typography.font.size.large
-        color: Colors.cPrimary
-        placeholderTextColor: Colors.cOnSurfaceVariant
+        bottomPadding: C.LauncherConfig.adapter.field.padding
+        topPadding: C.LauncherConfig.adapter.field.padding
+        font.pixelSize: TypographyConfig.adapter.size.large
+        color: Colors.adapter.cPrimary
+        placeholderTextColor: Colors.adapter.cOnSurfaceVariant
         background: Rectangle {
           color: "transparent"
           //border.width: 1
-          //border.color: Colors.cPrimary
-          radius: Metrics.launcher.field.radius
+          //border.color: Colors.adapter.cPrimary
+          radius: C.LauncherConfig.adapter.field.radius
         }
         // start with first
         property int index: 0
@@ -111,12 +112,12 @@ Overlay {
         Layout.fillHeight: true
         ScrollBar.vertical.policy: ScrollBar.AlwaysOff
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-        topPadding: Metrics.launcher.content.padding
-        bottomPadding: Metrics.launcher.content.padding
+        topPadding: C.LauncherConfig.adapter.content.padding
+        bottomPadding: C.LauncherConfig.adapter.content.padding
         ListView {
           id: listView
           model: searchInput.filteredApps
-          spacing: Metrics.launcher.content.margin
+          spacing: C.LauncherConfig.adapter.content.margin
           clip: true
 
           Connections {
@@ -133,8 +134,8 @@ Overlay {
             property bool selected: index === searchInput.index
             width: ListView.view.width
             height: childrenRect.height
-            color: mouseArea.containsMouse || selected ? Colors.cPrimary : "transparent"
-            radius: Metrics.launcher.content.radius
+            color: mouseArea.containsMouse || selected ? Colors.adapter.cPrimary : "transparent"
+            radius: C.LauncherConfig.adapter.content.radius
 
             /*
             onSelectedChanged: {
@@ -146,12 +147,12 @@ Overlay {
 
             RowLayout {
               Layout.fillWidth: true
-              spacing: Metrics.launcher.content.margin
+              spacing: C.LauncherConfig.adapter.content.margin
               Layout.preferredHeight: childrenRect.height
               Layout.preferredWidth: childrenRect.width
               IconImage {
                 source: delegate.modelData.icon ? "image://icon/" + delegate.modelData.icon : "image://icon/application-x-executable"
-                implicitSize: Metrics.launcher.iconSize
+                implicitSize: C.LauncherConfig.adapter.iconSize
                 mipmap: true
                 onStatusChanged: {
                   if (status === Image.Error) {
@@ -161,8 +162,8 @@ Overlay {
               }
               StyledText {
                 text: delegate.modelData.name
-                font.pixelSize: Typography.font.size.large
-                color: mouseArea.containsMouse || delegate.selected ? Colors.cOnPrimary : Colors.cOnSurface
+                font.pixelSize: TypographyConfig.adapter.size.large
+                color: mouseArea.containsMouse || delegate.selected ? Colors.adapter.cOnPrimary : Colors.adapter.cOnSurface
               }
             }
             MouseArea {
@@ -171,7 +172,6 @@ Overlay {
               hoverEnabled: true
               onClicked: {
                 root.close();
-                delegate.modelData.execute();
                 root.run(delegate.modelData)
                 searchInput.index = 0
                 searchInput.clear()

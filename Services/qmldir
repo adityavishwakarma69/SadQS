@@ -3,3 +3,4 @@ singleton BrightnessSvc 1.0 BrightnessSvc.qml
 singleton NiriSvc 1.0 NiriSvc.qml
 singleton NetworkSvc 1.0 NetworkSvc.qml
 singleton PolkitSvc 1.0 PolkitSvc.qml
+singleton SystemStatisticsSvc 1.0 SystemStatisticsSvc.qml

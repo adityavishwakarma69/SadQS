@@ -9,16 +9,17 @@ import "Modules/Launcher"
 import "Modules/Polkit"
 import "Modules/Screen"
 import "Modules/MprisPopup"
+import "Modules/Wallpaper"
 
 ShellRoot{
+  IpcHandler {
+    target: "shell"
+    function reload(): void { Quickshell.reload(false) }
+  }
   Bar{}
   Launcher{
     id: launcher
   }
-  /*WifiMenu{
-    id: wifiMenu
-  }
-  */
   IpcHandler{
     target: "launcher"
     function toggle():void{
@@ -30,6 +31,12 @@ ShellRoot{
   Visualizer{}
   Screen{}
   MprisPopup {}
+  Wallpaper { id: wallpapers }
+
+  IpcHandler {
+    target: "wallpaper"
+    function toggle(): void { wallpapers.open = !wallpapers.open }
+  }
   Powermenu{
     id: powermenu
   }
@@ -38,12 +45,4 @@ ShellRoot{
     target: "powermenu"
     function toggle(): void { powermenu.open = !powermenu.open }
   }
-
-  /*IpcHandler{
-    target: "wifiMenu"
-    function toggle():void{
-      wifiMenu.toggle()
-    }
-  }
-  */
 }

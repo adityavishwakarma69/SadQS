@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Io
+import Config as C
 import Quickshell
 
 pragma Singleton
@@ -28,7 +29,7 @@ Singleton {
   }
 
   Timer {
-    interval: 1000
+    interval: C.BarConfig.adapter.brightness.pollInterval
     running: true
     repeat: true
     onTriggered: fetchBrightness.running = true

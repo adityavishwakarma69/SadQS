@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Modules.Common
+import Config as C
 
 Variants {
     model: Quickshell.screens
@@ -11,6 +12,7 @@ Variants {
         screen: modelData
 
         WlrLayershell.layer: WlrLayer.Bottom
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         anchors {
             top: true
             bottom: true
@@ -33,8 +35,8 @@ Variants {
         // left column
         Column {
             id: leftColumn
-            spacing: 30
-            padding: 30
+            spacing: C.ScreenConfig.adapter.columnSpacing
+            padding: C.ScreenConfig.adapter.padding
 
             ClockWidget {}
             DashboardWidget {}
@@ -43,12 +45,16 @@ Variants {
         // right column
         Column {
             id: rightColumn
-            spacing: 30
-            padding: 30
+            spacing: C.ScreenConfig.adapter.columnSpacing
+            padding: C.ScreenConfig.adapter.padding
             anchors.right: parent.right
 
             MprisWidget {}
             AudioMixerWidget {
+              anchors.right: parent.right
+              anchors.rightMargin: parent.padding
+            }
+            StickyNoteWidget{
               anchors.right: parent.right
               anchors.rightMargin: parent.padding
             }

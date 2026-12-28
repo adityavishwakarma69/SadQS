@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Theme
+import Config as C
 
 PanelWindow {
   id: win
@@ -38,10 +39,10 @@ PanelWindow {
   Rectangle {
     id: content
     anchors.fill: parent
-    color: Colors.cBackgroundAlpha
+    color: Colors.fromJson(Colors.adapter.cBackgroundAlpha)
     enabled: win.open
     opacity: win.open ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
+    Behavior on opacity { NumberAnimation { duration: C.PowermenuConfig.adapter.fadeDuration; easing.type: Easing.OutCubic } }
 
     // click outside the tiles to close
     MouseArea { anchors.fill: parent; onClicked: win.open = false }
@@ -57,9 +58,9 @@ PanelWindow {
 
     Column {
       anchors.centerIn: parent
-      spacing: Metrics.powermenu.spacing
-      scale: win.open ? 1 : 0.85
-      Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+      spacing: C.PowermenuConfig.adapter.spacing
+      scale: win.open ? 1 : C.PowermenuConfig.adapter.closedScale
+      Behavior on scale { NumberAnimation { duration: C.PowermenuConfig.adapter.scaleDuration; easing.type: Easing.OutCubic } }
 
       Repeater {
         model: win.actions
@@ -68,34 +69,34 @@ PanelWindow {
           id: tile
           required property var modelData
           required property int index
-          readonly property color fg: win.current === index ? Colors.cSurface : Colors.cPrimary
+          readonly property color fg: win.current === index ? Colors.adapter.cSurface : Colors.adapter.cPrimary
 
-          width: Metrics.powermenu.width
-          height: Metrics.powermenu.height
-          radius: Metrics.powermenu.radius
-          color: win.current === index ? Colors.cPrimary : Colors.cSurfaceAlpha
-          border.width: Metrics.powermenu.borderWidth
-          border.color: Colors.cPrimary
+          width: C.PowermenuConfig.adapter.width
+          height: C.PowermenuConfig.adapter.height
+          radius: C.PowermenuConfig.adapter.radius
+          color: win.current === index ? Colors.adapter.cPrimary : Colors.fromJson(Colors.adapter.cSurfaceAlpha)
+          border.width: C.PowermenuConfig.adapter.borderWidth
+          border.color: Colors.adapter.cPrimary
 
           Row {
             anchors.verticalCenter: parent.verticalCenter
-            x: Metrics.powermenu.textIconBoxWidth / 2
-            spacing: Metrics.powermenu.spacing
+            x: C.PowermenuConfig.adapter.textIconBoxWidth / 2
+            spacing: C.PowermenuConfig.adapter.spacing
 
             Text {
-              width: Metrics.powermenu.textIconBoxWidth
+              width: C.PowermenuConfig.adapter.textIconBoxWidth
               anchors.verticalCenter: parent.verticalCenter
               horizontalAlignment: Text.AlignHCenter
               text: tile.modelData.icon
               //font.family: "Symbols Nerd Font"
-              font.pixelSize: Metrics.powermenu.textIconSize
+              font.pixelSize: C.PowermenuConfig.adapter.textIconSize
               color: tile.fg
             }
 
             Text {
               anchors.verticalCenter: parent.verticalCenter
               text: tile.modelData.name
-              font.pixelSize: Metrics.powermenu.textSize
+              font.pixelSize: C.PowermenuConfig.adapter.textSize
               color: tile.fg
             }
           }

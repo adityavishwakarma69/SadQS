@@ -5,6 +5,7 @@ import Quickshell.Networking
 import QtQuick
 import Services
 import Theme
+import Config as C
 
 PopupWindow {
   id: root
@@ -19,9 +20,9 @@ PopupWindow {
     id: content
     implicitHeight: childrenRect.height
     implicitWidth: childrenRect.width
-    color: Colors.cSurfaceAlpha
+    color: Colors.fromJson(Colors.adapter.cSurfaceAlpha)
     StyledText {
-      padding: Metrics.tooltip.textPadding
+      padding: C.TooltipConfig.adapter.textPadding
       text: root.tooltipText?? ""
     }
   }

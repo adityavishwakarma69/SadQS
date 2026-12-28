@@ -2,6 +2,7 @@
 import Quickshell
 import QtQuick
 import Quickshell.Wayland
+import Config as C
 
 PanelWindow {
     id: root
@@ -9,8 +10,8 @@ PanelWindow {
     visible: false
     //color: ""
     
-    implicitHeight: 600
-    implicitWidth: 400
+    implicitHeight: C.CommonConfig.adapter.overlay.height
+    implicitWidth: C.CommonConfig.adapter.overlay.width
     anchors {
       top: true
       left: true

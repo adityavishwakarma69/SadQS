@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import Modules.Common
+import Config as C
 
 PanelWindow {
   id: win
@@ -20,7 +21,7 @@ PanelWindow {
 
   Timer {
     id: settle
-    interval: 300
+    interval: C.MprisPopupConfig.adapter.settleInterval
     onTriggered: {
       if (win.track === "" || win.track === win.lastShown || !win.player.isPlaying) return
       win.lastShown = win.track
@@ -31,7 +32,7 @@ PanelWindow {
 
   Timer {
     id: hide
-    interval: 2500
+    interval: C.MprisPopupConfig.adapter.hideInterval
     // stay open while hovered
     onTriggered: hover.hovered ? restart() : win.open = false
   }
@@ -39,17 +40,17 @@ PanelWindow {
   visible: open || content.opacity > 0
   WlrLayershell.layer: WlrLayer.Overlay
   anchors.top: true   // centered horizontally
-  margins.top: 20
+  margins.top: C.MprisPopupConfig.adapter.topMargin
   exclusiveZone: 0    // don't push windows down
-  implicitWidth: 380
-  implicitHeight: 140
+  implicitWidth: C.MprisWidgetConfig.adapter.width
+  implicitHeight: C.MprisWidgetConfig.adapter.height
   color: "transparent"
 
   Item {
     id: content
     anchors.fill: parent
     opacity: win.open ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: 250 } }
+    Behavior on opacity { NumberAnimation { duration: C.MprisPopupConfig.adapter.fadeDuration } }
 
     HoverHandler { id: hover }
 

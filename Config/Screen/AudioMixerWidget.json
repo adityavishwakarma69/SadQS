@@ -1,0 +1,19 @@
+{
+  "width": 300,
+  "frameHeightExtra": 28,
+  "radius": 16,
+  "borderWidth": 2,
+  "contentInset": 14,
+  "columnSpacing": 12,
+  "rowSpacing": 4,
+  "controlsSpacing": 8,
+  "iconWidth": 20,
+  "iconFontSize": 16,
+  "sliderHeight": 16,
+  "meterHeight": 6,
+  "meterRadius": 3,
+  "valueWidth": 40,
+  "valueFontSize": 12,
+  "labelFontSize": 13,
+  "wheelStep": 0.05
+}

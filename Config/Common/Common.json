@@ -1,0 +1,14 @@
+{
+  "radius": 12,
+  "spacing": 8,
+  "padding": 2,
+  "iconSizeSmall": 15,
+  "overlay": {
+    "width": 400,
+    "height": 600
+  },
+  "slider": {
+    "width": 60,
+    "height": 4
+  }
+}

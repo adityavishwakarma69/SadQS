@@ -3,10 +3,12 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Theme
+import Config as C
 
 Scope {
     id: root
     property var values: []
+    readonly property color primaryColor: Colors.adapter.cPrimary
 
     // one cava instance shared by all monitors
   Process {
@@ -24,7 +26,7 @@ Scope {
 
   Timer {
     id: retry
-    interval: 2000
+    interval: C.VisualizerConfig.adapter.retryInterval
     onTriggered: cava.running = true
   }
 
@@ -36,7 +38,7 @@ Scope {
             required property var modelData
             screen: modelData
 
-            WlrLayershell.layer: WlrLayer.Top 
+            WlrLayershell.layer: WlrLayer.Bottom
             exclusionMode: ExclusionMode.Ignore
             mask: Region {}   // clicks pass through
             color: "transparent"
@@ -45,12 +47,12 @@ Scope {
                 right: true
                 bottom: true
             }
-            implicitHeight: 300
+            implicitHeight: C.VisualizerConfig.adapter.height
 
             Row {
                 id: bars
                 anchors.fill: parent
-                spacing: Metrics.visualizer.barSpacing
+                spacing: C.VisualizerConfig.adapter.barSpacing
 
                 Repeater {
                     model: root.values.length
@@ -58,13 +60,13 @@ Scope {
                     Rectangle {
                         required property int index
                         width: (bars.width - bars.spacing * (root.values.length - 1)) / root.values.length
-                        height: Math.max(1, (root.values[index] ?? 0) / 1000 * bars.height)
+                        height: Math.max(C.VisualizerConfig.adapter.minimumBarHeight, (root.values[index] ?? 0) / C.VisualizerConfig.adapter.inputScale * bars.height)
                         anchors.bottom: parent.bottom
-                        radius: Metrics.visualizer.barRadius
-                        color.r: Colors.cPrimary.r;
-                        color.g: Colors.cPrimary.g;
-                        color.b: Colors.cPrimary.b;
-                        color.a: height == 1 ? 0 : 0.3; 
+                        radius: C.VisualizerConfig.adapter.barRadius
+                        color.r: root.primaryColor.r;
+                        color.g: root.primaryColor.g;
+                        color.b: root.primaryColor.b;
+                        color.a: height == 1 ? 0 : root.primaryColor.a;
                     }
                 }
             }

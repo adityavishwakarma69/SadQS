@@ -5,11 +5,12 @@ import Quickshell.Networking
 import QtQuick
 import Services
 import Theme
+import Config as C
 
 PopupWindow {
   id: root
-  implicitWidth: Metrics.wifiMenu.width
-  implicitHeight: Metrics.wifiMenu.height
+  implicitWidth: C.WifiMenuConfig.adapter.width
+  implicitHeight: C.WifiMenuConfig.adapter.height
   anchor.window: QsWindow.window
   grabFocus: true
 
@@ -24,32 +25,32 @@ PopupWindow {
   Rectangle {
     id: content 
     anchors.fill: parent
-    color: Colors.cSurfaceAlpha
-    radius: Metrics.wifiMenu.radius
-    border.width: Metrics.wifiMenu.borderWidth
-    border.color: Colors.cOutline
+    color: Colors.fromJson(Colors.adapter.cSurfaceAlpha)
+    radius: C.WifiMenuConfig.adapter.radius
+    border.width: C.WifiMenuConfig.adapter.borderWidth
+    border.color: Colors.adapter.cOutline
 
     ListView {
       id: list
       anchors.fill: parent
-      anchors.margins: Metrics.wifiMenu.contentMargin
+      anchors.margins: C.WifiMenuConfig.adapter.contentMargin
       model: root.wifiDevice?.networks?.values ?? []
-      spacing: Metrics.wifiMenu.itemSpacing
+      spacing: C.WifiMenuConfig.adapter.itemSpacing
       clip: true
       delegate: Rectangle {
         id: item
-        color: modelData.connected ? Colors.cPrimary : (mouseArea.containsMouse? Colors.cSurfaceVariant: "transparent")
+        color: modelData.connected ? Colors.adapter.cPrimary : (mouseArea.containsMouse? Colors.adapter.cSurfaceVariant: "transparent")
         required property var modelData
         required property int index
         implicitHeight: childrenRect.height
         implicitWidth: ListView.view.width
         StyledText {
           text: (item.modelData.connected ? "* " : "") + item.modelData.name
-          color: item.modelData.connected ? Colors.cOnPrimary : Colors.cOnSurface
+          color: item.modelData.connected ? Colors.adapter.cOnPrimary : Colors.adapter.cOnSurface
           width: parent.width
           elide: Text.ElideRight
-          leftPadding: Metrics.wifiMenu.itemSpacing
-          rightPadding: Metrics.wifiMenu.itemSpacing
+          leftPadding: C.WifiMenuConfig.adapter.itemSpacing
+          rightPadding: C.WifiMenuConfig.adapter.itemSpacing
         }
         MouseArea {
           anchors.fill: parent

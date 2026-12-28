@@ -6,6 +6,7 @@ import Quickshell.Widgets
 import Theme
 import Services
 import Modules.Common
+import Config as C
 
 Item {
   id: root
@@ -19,39 +20,39 @@ Item {
 
   Row {
     id: content
-    leftPadding: Metrics.bar.widget.padding.x
-    rightPadding: Metrics.bar.widget.padding.x
-    topPadding: Metrics.bar.widget.padding.y
-    bottomPadding: Metrics.bar.widget.padding.y 
-    spacing: Metrics.bar.widget.innerMargin.x
+    leftPadding: C.BarConfig.adapter.widget.padding.x
+    rightPadding: C.BarConfig.adapter.widget.padding.x
+    topPadding: C.BarConfig.adapter.widget.padding.y
+    bottomPadding: C.BarConfig.adapter.widget.padding.y
+    spacing: C.BarConfig.adapter.widget.innerMargin.x
 
     IconImage {
       source : {
         if (!root.connectedNetwork) return "image://icon/network-offline"
         if (root.deviceType === DeviceType.Wifi){
           if (root.connectedNetwork?.signalStrength == 0 ) return "image://icon/network-wireless-signal-none"
-          if (root.connectedNetwork?.signalStrength <= 0.3 ) return "image://icon/network-wireless-signal-weak"
-          if (root.connectedNetwork?.signalStrength <= 0.6 ) return "image://icon/network-wireless-signal-ok"
-          if (root.connectedNetwork?.signalStrength <= 0.8 ) return "image://icon/network-wireless-signal-good"
-          if (root.connectedNetwork?.signalStrength <= 1 ) return "image://icon/network-wireless-signal-excellent"
+          if (root.connectedNetwork?.signalStrength <= C.BarConfig.adapter.network.signalWeak ) return "image://icon/network-wireless-signal-weak"
+          if (root.connectedNetwork?.signalStrength <= C.BarConfig.adapter.network.signalOkay ) return "image://icon/network-wireless-signal-ok"
+          if (root.connectedNetwork?.signalStrength <= C.BarConfig.adapter.network.signalGood ) return "image://icon/network-wireless-signal-good"
+          if (root.connectedNetwork?.signalStrength <= C.BarConfig.adapter.network.signalExcellent ) return "image://icon/network-wireless-signal-excellent"
         }
         if(root.deviceType === DeviceType.Wired) {
           return "image://icon/network-wired"
         }
       }
-      implicitSize: Metrics.iconSizeSmall
+      implicitSize: C.CommonConfig.adapter.iconSizeSmall
       MultiEffect {
         anchors.fill: parent
         source: parent
         colorization: 1
-        colorizationColor: Colors.cOnSurface
+        colorizationColor: Colors.adapter.cOnSurface
       }
     }
 
     StyledText{
       text: {
         if (!root.connectedNetwork) return "No Route"
-        if (root.deviceType === DeviceType.Wifi) return Math.round((root.connectedNetwork?.signalStrength??0) * 100) + "%"
+        if (root.deviceType === DeviceType.Wifi) return Math.round((root.connectedNetwork?.signalStrength??0) * C.BarConfig.adapter.network.percentScale) + "%"
         if (root.deviceType === DeviceType.Wired) return "ETH"
         return ""
       }
@@ -83,7 +84,7 @@ Item {
     hoverEnabled: true
     onClicked: (mouse) => {
       menu.anchor.rect.x = mapToItem(null, 0, 0).x - menu.width/2 + root.width/2
-      menu.anchor.rect.y = mapToItem(root, 0, 0).y + root.parentWindow.height + 5
+      menu.anchor.rect.y = mapToItem(root, 0, 0).y + root.parentWindow.height + C.BarConfig.adapter.network.menuBottomOffset
       menu.toggle()
     }
   }

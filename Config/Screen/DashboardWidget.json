@@ -1,0 +1,17 @@
+{
+  "width": 300,
+  "frameHeightExtra": 28,
+  "radius": 16,
+  "borderWidth": 2,
+  "contentInset": 14,
+  "columnSpacing": 10,
+  "statSpacing": 4,
+  "statLabelHeight": 18,
+  "statBarHeight": 6,
+  "statBarRadius": 3,
+  "fontSize": 13,
+  "statusFontSize": 14,
+  "updateFontSize": 12,
+  "maxUpdateRows": 5,
+  "warningThreshold": 0.85
+}

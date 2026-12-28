@@ -4,38 +4,38 @@ import Quickshell.Widgets
 import Modules.Common
 import Services
 import Theme
+import Config as C
 
 
 Item {
   id: root
   implicitWidth: content.width
   implicitHeight: content.height
-  property int miniumBrightness: 10
   Row {
     id: content
-    leftPadding: Metrics.bar.widget.padding.x
-    rightPadding: Metrics.bar.widget.padding.x
-    topPadding: Metrics.bar.widget.padding.y
-    bottomPadding: Metrics.bar.widget.padding.y 
+    leftPadding: C.BarConfig.adapter.widget.padding.x
+    rightPadding: C.BarConfig.adapter.widget.padding.x
+    topPadding: C.BarConfig.adapter.widget.padding.y
+    bottomPadding: C.BarConfig.adapter.widget.padding.y
 
-    property int percent: ((BrightnessSvc.brightness / BrightnessSvc.maxBrightness) * 100).toFixed(0)
+    property int percent: ((BrightnessSvc.brightness / BrightnessSvc.maxBrightness) * C.BarConfig.adapter.brightness.percentScale).toFixed(0)
 
-    spacing: Metrics.bar.widget.innerMargin.x
+    spacing: C.BarConfig.adapter.widget.innerMargin.x
 
     IconImage {
       source: {
-        if (parent.percent <= 10) return "image://icon/display-brightness-off-symbolic"
-        if (parent.percent <= 30) return "image://icon/display-brightness-low-symbolic"
-        if (parent.percent <= 60) return "image://icon/display-brightness-medium-symbolic"
-        if (parent.percent <= 100) return "image://icon/display-brightness-high-symbolic"
+        if (parent.percent <= C.BarConfig.adapter.brightness.offThreshold) return "image://icon/display-brightness-off-symbolic"
+        if (parent.percent <= C.BarConfig.adapter.brightness.lowThreshold) return "image://icon/display-brightness-low-symbolic"
+        if (parent.percent <= C.BarConfig.adapter.brightness.mediumThreshold) return "image://icon/display-brightness-medium-symbolic"
+        return "image://icon/display-brightness-high-symbolic"
       }
-      implicitSize: Metrics.iconSizeSmall
+      implicitSize: C.CommonConfig.adapter.iconSizeSmall
 
       MultiEffect {
         anchors.fill: parent
         source: parent
         colorization: 1
-        colorizationColor: Colors.cOnSurface
+        colorizationColor: Colors.adapter.cOnSurface
       }
     }
 
@@ -46,9 +46,9 @@ Item {
   MouseArea {
     anchors.fill: parent
     onWheel: (event) => {
-      const step = Math.round(BrightnessSvc.maxBrightness * 0.01) * (event.angleDelta.y > 0 ? 1 : -1)
-      const newBrightness = (BrightnessSvc.brightness + step) * 100 / BrightnessSvc.maxBrightness
-      if (newBrightness.toFixed(0) >= root.miniumBrightness) BrightnessSvc.setBrightness(step)
+      const step = Math.round(BrightnessSvc.maxBrightness * C.BarConfig.adapter.brightness.wheelStep) * (event.angleDelta.y > 0 ? 1 : -1)
+      const newBrightness = (BrightnessSvc.brightness + step) * C.BarConfig.adapter.brightness.percentScale / BrightnessSvc.maxBrightness
+      if (newBrightness.toFixed(0) >= C.BarConfig.adapter.brightness.minimum) BrightnessSvc.setBrightness(step)
     }
   }
 }

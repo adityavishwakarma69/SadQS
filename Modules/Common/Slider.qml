@@ -1,16 +1,17 @@
 import QtQuick
 import Theme
+import Config as C
 
 Item {
   id: root
   property real value: 0
   property real min: 0
   property real max: 1
-  property color activeColor: Colors.cPrimary
-  property color inactiveColor: Colors.cPrimaryContainer
+  property color activeColor: Colors.adapter.cPrimary
+  property color inactiveColor: Colors.adapter.cPrimaryContainer
 
-  implicitWidth: 60
-  implicitHeight: 4
+  implicitWidth: C.CommonConfig.adapter.slider.width
+  implicitHeight: C.CommonConfig.adapter.slider.height
 
   Rectangle {
     id: track

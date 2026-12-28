@@ -1,0 +1,8 @@
+{
+  "radius": 10,
+  "borderWidth": 2,
+  "padding": 10,
+  "columnSpacing": 0,
+  "timeFontSize": 96,
+  "dateFontSize": 22
+}

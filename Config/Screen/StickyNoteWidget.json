@@ -1,0 +1,12 @@
+{
+  "width": 300,
+  "height": 220,
+  "radius": 16,
+  "borderWidth": 2,
+  "titleX": 14,
+  "titleY": 12,
+  "titleFontSize": 14,
+  "contentMargin": 14,
+  "fontSize": 14,
+  "saveDelay": 500
+}

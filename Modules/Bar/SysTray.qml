@@ -5,14 +5,15 @@ import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import QtQuick
 import Theme
+import Config as C
 
 Row {
   id: root
-  leftPadding: Metrics.bar.widget.padding.x
-  rightPadding: Metrics.bar.widget.padding.x
-  topPadding: Metrics.bar.widget.padding.y
-  bottomPadding: Metrics.bar.widget.padding.y 
-  spacing: Metrics.bar.widget.innerMargin.x
+  leftPadding: C.BarConfig.adapter.widget.padding.x
+  rightPadding: C.BarConfig.adapter.widget.padding.x
+  topPadding: C.BarConfig.adapter.widget.padding.y
+  bottomPadding: C.BarConfig.adapter.widget.padding.y
+  spacing: C.BarConfig.adapter.widget.innerMargin.x
   visible: SystemTray.items.values.length > 0
   Repeater {
     id: repeater
@@ -21,7 +22,7 @@ Row {
       id: icon
       required property var modelData
       source: modelData.icon
-      implicitSize: Metrics.iconSizeSmall
+      implicitSize: C.CommonConfig.adapter.iconSizeSmall
       QsMenuAnchor {
         id: menu
         menu: icon.modelData.menu
